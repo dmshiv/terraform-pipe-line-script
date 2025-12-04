@@ -1,0 +1,35 @@
+🚀 TF-apply-destroy-latest.sh - Summary
+What it does (Simple Terms)
+One script to build OR destroy your entire AWS infrastructure in the correct order, 
+showing a visual pipeline as it runs.
+
+Key Features
+
+🔍 Auto-detects folders	Finds all Terraform folders (01-VPC, 02-EKS, etc.) automatically
+📊 Correct ordering	Apply: 01→02→03... / Destroy: ...03→02→01 (reverse)
+🌊 Visual pipeline	Shows progress bar filling left-to-right as stages complete
+⏱️ Timing info	Shows [init:12s, plan:5s, apply:45s] for each folder
+🔴 Error display	If something fails, shows the actual error immediately
+🧹 ALB cleanup	Before destroying ALB folder, deletes AWS load balancers first
+🔄 Auto-retry	If terraform init fails, tries 3 different methods
+🔒 No prompts	Never asks for input - runs fully automated
+
+  ╔═══════════════════════════════════════════════════════════════╗
+  ║  TERRAFORM PIPELINE  │  Region: eu-central-1  │  Action: apply
+  ╚═══════════════════════════════════════════════════════════════╝
+
+  ✓ 01-VPC-Networking [init:12s, plan:5s, apply:45s]
+  ✓ 02-EKS-Cluster [init:10s, plan:3s, apply:520s]
+  ► 03-EC2-NodeGroup [init:8s, plan...]
+  · 04-EBS-CSI-Driver
+  · 05-ALB-Controller
+  · 06-Robot-Shop-Helm
+
+  ║████████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░║
+
+  Progress: 2/6 stages
+
+  Run one command, pick apply or destroy, and watch your entire multi-folder 
+  Terraform infrastructure deploy or teardown automatically in the right order
+   with a 
+  nice progress display.
